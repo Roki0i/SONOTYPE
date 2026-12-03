@@ -100,6 +100,11 @@ def main():
                     assert 'SONOTYPE' in page.locator('.oto-home-logo').inner_text()
                     assert page.locator('button.oto-home-template').count()==5
                     assert page.locator('button.oto-home-template .template-preview').count()==5
+                    # The gallery must show the full vertical output, not crop it into decorative cards.
+                    for preview in page.locator('.oto-home-template-art').all():
+                        bounds=preview.bounding_box()
+                        assert bounds and abs(bounds['width']/bounds['height']-9/16)<0.02
+                    assert page.get_by_role('heading',name='5つの映像スタイル').is_visible()
                     # Diagnostic only: CI desktop hardware cannot establish a mobile speed budget.
                     thumb_nodes=page.evaluate("Array.from(document.querySelectorAll('.template-preview')).reduce((total,el)=>total+el.querySelectorAll('*').length,0)")
                     print(f'PAGES LANDING: {first_load_ms} ms to network-idle, {thumb_nodes} thumbnail DOM descendants',flush=True)

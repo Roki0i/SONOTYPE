@@ -35,7 +35,7 @@ function GrooveArtwork(){
         <circle cx="755" cy="326" r="102" fill="#c6b8a1" stroke="#796f60" strokeWidth="1"/>
         <circle cx="755" cy="326" r="88" fill="none" stroke="#7f7566" strokeWidth=".6"/>
         <text x="755" y="305" textAnchor="middle" className="sono-label-name">SONOTYPE</text>
-        <text x="755" y="357" textAnchor="middle" className="sono-label-number">33 ⅓ / VISUAL STUDIES</text>
+        <text x="755" y="357" textAnchor="middle" className="sono-label-number">33 ⅓ RPM</text>
         <circle cx="755" cy="326" r="7" fill="#161714"/>
       </g>
       <g className="sono-groove-trails" fill="none" stroke="url(#sono-groove-ink)" strokeWidth="1">
@@ -46,8 +46,6 @@ function GrooveArtwork(){
           opacity={0.18+(i%4)*.09}/>)}
       </g>
       <text x="52" y="445" className="sono-groove-lettering">SONOTYPE</text>
-      <path d="M 54 479 H 344" fill="none" stroke="#b49b7f" strokeWidth="1" opacity=".4"/>
-      <text x="55" y="505" className="sono-groove-caption">THE SHAPE OF SOUND</text>
     </svg>
   </div>;
 }
@@ -58,41 +56,34 @@ export function LandingPage({onStart,onPick}:Props){
       <a className="oto-home-logo" href="#home" aria-label="SONOTYPE ホーム">SONOTYPE</a>
       <nav aria-label="ページ内ナビゲーション">
         <a href="#oto-templates">スタイル</a>
-        <button type="button" className="oto-nav-cta" onClick={onStart}>編集を始める <span aria-hidden="true">↗</span></button>
+        <button type="button" className="oto-nav-cta" onClick={onStart}>動画をつくる</button>
       </nav>
     </header>
 
     <main>
       <section className="oto-hero" aria-labelledby="oto-hero-title">
         <div className="oto-hero-copy">
-          <p className="oto-hero-eyebrow">SOUND / IMAGE / FORM</p>
-          <h1 id="oto-hero-title">音を、<br/><em>映像に。</em></h1>
-          <p className="oto-hero-lead">音楽から、あなただけの映像を。<br/>ブラウザで編集し、MP4で保存。</p>
+          <h1 id="oto-hero-title">音楽を、<br/>短い縦型動画に。</h1>
+          <p className="oto-hero-lead">音源を選んで、音に反応する映像をつくる。<br/>ブラウザで編集し、MP4で書き出せます。</p>
           <div className="oto-hero-actions">
-            <button type="button" onClick={onStart} className="oto-main-cta">動画をつくる <span aria-hidden="true">↗</span></button>
-            <a className="oto-text-link" href="#oto-templates">スタイルを見る <span aria-hidden="true">↓</span></a>
+            <button type="button" onClick={onStart} className="oto-main-cta">動画をつくる</button>
+            <a className="oto-text-link" href="#oto-templates">スタイルを見る</a>
           </div>
-          <p className="oto-hero-fine">登録不要 / SHORTS · REELS · TIKTOK</p>
+          <p className="oto-hero-fine">登録不要・縦型 9:16・8 / 15 / 30秒</p>
         </div>
         <div className="oto-hero-stage"><GrooveArtwork/></div>
       </section>
 
-      <div className="oto-specs" aria-label="制作できること">
-        <span>5つのスタイル</span><span>縦型 9:16</span><span>MP4出力</span><span>ブラウザ内保存</span>
-      </div>
-
       <section className="oto-home-section" id="oto-templates" aria-labelledby="oto-templates-heading">
         <div className="oto-section-header">
-          <p className="oto-section-eyebrow">01 / ART DIRECTION</p>
-          <h2 id="oto-templates-heading">スタイルを選ぶ。</h2>
+          <h2 id="oto-templates-heading">5つの映像スタイル</h2>
+          <p>完成イメージを選ぶと、そのスタイルで編集を始められます。</p>
         </div>
         <div className="oto-home-gallery">
-          {TEMPLATES.map((t,i)=><button className={'oto-home-template oto-home-template-'+t.id} key={t.id}
+          {TEMPLATES.map(t=><button className={'oto-home-template oto-home-template-'+t.id} key={t.id}
             type="button" onClick={()=>onPick(t.id)} aria-label={t.name+'で編集を始める'}>
             <span className="oto-home-template-art" aria-hidden="true">
-              <span className="oto-card-no">{String(i+1).padStart(2,'0')} / 05</span>
               <DeferredTemplatePreview templateId={t.id}/>
-              <span className="oto-card-action">↗</span>
             </span>
             <span className="oto-home-template-text"><strong>{t.name}</strong><small>{t.category}</small></span>
           </button>)}
@@ -101,24 +92,23 @@ export function LandingPage({onStart,onPick}:Props){
 
       <section className="oto-guide" aria-labelledby="oto-guide-heading">
         <div className="oto-section-header">
-          <p className="oto-section-eyebrow">02 / PROCESS</p>
-          <h2 id="oto-guide-heading">音源から、作品へ。</h2>
+          <h2 id="oto-guide-heading">つくり方</h2>
         </div>
         <ol className="oto-guide-steps">
-          <li><span>01</span><strong>音源を選ぶ</strong></li>
-          <li><span>02</span><strong>デザインする</strong></li>
-          <li><span>03</span><strong>MP4で保存</strong></li>
+          <li><span aria-hidden="true">1</span><strong>音源を選ぶ</strong></li>
+          <li><span aria-hidden="true">2</span><strong>スタイルと使用区間を決める</strong></li>
+          <li><span aria-hidden="true">3</span><strong>MP4で書き出す</strong></li>
         </ol>
         <div className="oto-guide-end">
           <p>編集内容は、このブラウザに保存・復元できます。</p>
-          <button className="oto-main-cta" type="button" onClick={onStart}>編集を始める <span aria-hidden="true">↗</span></button>
+          <button className="oto-main-cta" type="button" onClick={onStart}>動画をつくる</button>
         </div>
       </section>
     </main>
 
     <footer className="oto-home-footer">
       <div><strong>SONOTYPE</strong><p>音源・画像はブラウザで処理。保存データはサイトデータ削除で消える場合があります。外部テレメトリ通信が発生する場合があります。</p></div>
-      <a href="https://github.com/Roki0i/SONOTYPE" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/Roki0i/SONOTYPE" target="_blank" rel="noopener noreferrer">GitHub</a>
     </footer>
   </div>;
 }
