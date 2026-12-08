@@ -95,6 +95,10 @@ def main():
                     assert page.locator('.oto-hero').is_visible()
                     assert page.locator('.sono-groove-art svg').is_visible()
                     assert page.locator('.sono-record').count()==1
+                    assert page.locator('.oto-hero-brand').inner_text()=='SONOTYPE'
+                    brand_size=page.locator('.oto-hero-brand').evaluate('(el) => parseFloat(getComputedStyle(el).fontSize)')
+                    title_size=page.locator('.oto-hero h1').evaluate('(el) => parseFloat(getComputedStyle(el).fontSize)')
+                    assert brand_size>title_size, 'Product name should lead the hero hierarchy'
                     assert page.locator('.oto-guide-steps li').count()==3
                     assert page.title().startswith('SONOTYPE')
                     assert 'SONOTYPE' in page.locator('.oto-home-logo').inner_text()
@@ -115,6 +119,31 @@ def main():
                         assert page.locator('button.oto-home-template').count()==5
                         overflow=page.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
                         assert overflow<=2, f'Landing viewport {width}px overflow: {overflow}px'
+                    page.emulate_media(reduced_motion='reduce')
+                    assert page.locator('.oto-hero-stage').evaluate(
+                        "(el) => getComputedStyle(el).animationName")=='none'
+                    page.emulate_media(reduced_motion='no-preference')
+                    mobile=browser.new_page(viewport={'width':390,'height':844})
+                    try:
+                        mobile.goto(URL,wait_until='networkidle',timeout=90000)
+                        mobile.locator('button.oto-main-cta').first.click()
+                        mobile.locator('button.template-card').first.wait_for(state='visible',timeout=30000)
+                        thumbnails=mobile.locator('.template-thumbnail')
+                        assert thumbnails.count()==5
+                        for thumbnail in thumbnails.all():
+                            box=thumbnail.bounding_box()
+                            assert box and abs(box['width']/box['height']-9/16)<0.02
+                        settings_jump=mobile.get_by_role('button',name='設定へ ↓')
+                        assert settings_jump.is_visible()
+                        settings_jump.click()
+                        mobile.wait_for_timeout(600)
+                        assert mobile.evaluate('location.hash')=='#editor'
+                        assert mobile.locator('.app-shell').is_visible()
+                        assert mobile.evaluate('window.scrollY')>0
+                        assert mobile.evaluate(
+                            'document.documentElement.scrollWidth-document.documentElement.clientWidth')<=2
+                    finally:
+                        mobile.close()
                     page.set_viewport_size({'width':1440,'height':900})
                     page.locator('button.oto-main-cta').first.click()
                     page.locator('button.template-card').first.wait_for(state='visible',timeout=30000)

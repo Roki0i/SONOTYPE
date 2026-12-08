@@ -329,6 +329,10 @@ export function App({initialTemplateId}:{initialTemplateId?:TemplateId}={}){
             </div>
             <button type="button" className="guide-toggle" aria-pressed={showSafeArea}
               onClick={()=>setShowSafeArea(value=>!value)}>{showSafeArea?'ガイドを隠す':'文字位置ガイド'}</button>
+            <button className="editor-settings-link" type="button" onClick={()=>
+              document.getElementById('editor-settings')?.scrollIntoView({
+                behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
+              })}>設定へ ↓</button>
           </div>
         </div>
         <div className="preview-shell">
@@ -384,7 +388,7 @@ export function App({initialTemplateId}:{initialTemplateId?:TemplateId}={}){
       </section>
     </main>
 
-    <aside className="settings-sidebar">
+    <aside className="settings-sidebar" id="editor-settings">
       <div className="panel-resize-handle" role="separator" tabIndex={0}
         aria-label="編集パネルの幅を変更" aria-orientation="vertical"
         aria-valuemin={MIN_PANEL_WIDTH} aria-valuemax={maxPanelWidth(window.innerWidth)}

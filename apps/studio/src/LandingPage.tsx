@@ -9,7 +9,7 @@ type Props={
 
 // The record and its escaping grooves are vector artwork, not a rendered video preview.
 function GrooveArtwork(){
-  return <div className="sono-groove-art" role="img" aria-label="右のレコードの溝が曲線になり、左のSONOTYPEの文字へつながるアートワーク">
+  return <div className="sono-groove-art" role="img" aria-label="レコードの溝が左へ広がるアートワーク">
     <svg viewBox="0 0 940 680" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="sono-vinyl-surface" cx="48%" cy="44%" r="65%">
@@ -32,8 +32,10 @@ function GrooveArtwork(){
           r={122+i*5.8} fill="none"
           stroke={i%5===0?'#c4a78a':'#807a6e'}
           strokeWidth={i%5===0?0.9:0.48} opacity={i%5===0?0.5:0.27}/>)}
+        <circle cx="755" cy="326" r="107" fill="#171916" stroke="#8e8272" strokeWidth="1"/>
         <circle cx="755" cy="326" r="102" fill="#c6b8a1" stroke="#796f60" strokeWidth="1"/>
         <circle cx="755" cy="326" r="88" fill="none" stroke="#7f7566" strokeWidth=".6"/>
+        <text x="755" y="268" textAnchor="middle" className="sono-label-number">SIDE A / 01</text>
         <text x="755" y="305" textAnchor="middle" className="sono-label-name">SONOTYPE</text>
         <text x="755" y="357" textAnchor="middle" className="sono-label-number">33 ⅓ RPM</text>
         <circle cx="755" cy="326" r="7" fill="#161714"/>
@@ -45,7 +47,6 @@ function GrooveArtwork(){
           S ${184+i*2} ${273+i*9}, ${65} ${330+i*8}`}
           opacity={0.18+(i%4)*.09}/>)}
       </g>
-      <text x="52" y="445" className="sono-groove-lettering">SONOTYPE</text>
     </svg>
   </div>;
 }
@@ -63,6 +64,7 @@ export function LandingPage({onStart,onPick}:Props){
     <main>
       <section className="oto-hero" aria-labelledby="oto-hero-title">
         <div className="oto-hero-copy">
+          <p className="oto-hero-brand">SONOTYPE</p>
           <h1 id="oto-hero-title">音楽を、<br/>短い縦型動画に。</h1>
           <p className="oto-hero-lead">音源を選んで、音に反応する映像をつくる。<br/>ブラウザで編集し、MP4で書き出せます。</p>
           <div className="oto-hero-actions">
