@@ -133,10 +133,13 @@ def main():
                         for thumbnail in thumbnails.all():
                             box=thumbnail.bounding_box()
                             assert box and abs(box['width']/box['height']-9/16)<0.02
-                        settings_link=mobile.get_by_role('link',name='設定へ ↓')
-                        assert settings_link.is_visible()
-                        settings_link.click()
-                        assert mobile.evaluate('location.hash')=='#editor-settings'
+                        settings_jump=mobile.get_by_role('button',name='設定へ ↓')
+                        assert settings_jump.is_visible()
+                        settings_jump.click()
+                        mobile.wait_for_timeout(600)
+                        assert mobile.evaluate('location.hash')=='#editor'
+                        assert mobile.locator('.app-shell').is_visible()
+                        assert mobile.evaluate('window.scrollY')>0
                         assert mobile.evaluate(
                             'document.documentElement.scrollWidth-document.documentElement.clientWidth')<=2
                     finally:

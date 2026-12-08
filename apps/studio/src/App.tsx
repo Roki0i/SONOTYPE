@@ -329,7 +329,10 @@ export function App({initialTemplateId}:{initialTemplateId?:TemplateId}={}){
             </div>
             <button type="button" className="guide-toggle" aria-pressed={showSafeArea}
               onClick={()=>setShowSafeArea(value=>!value)}>{showSafeArea?'ガイドを隠す':'文字位置ガイド'}</button>
-            <a className="editor-settings-link" href="#editor-settings">設定へ ↓</a>
+            <button className="editor-settings-link" type="button" onClick={()=>
+              document.getElementById('editor-settings')?.scrollIntoView({
+                behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
+              })}>設定へ ↓</button>
           </div>
         </div>
         <div className="preview-shell">

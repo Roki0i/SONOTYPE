@@ -1031,6 +1031,8 @@ button:focus-visible,input:focus-visible {
     min-height:36px;
     align-items:center;
     padding:6px 8px;
+    border:0;
+    background:transparent;
     color:#3d4036;
     font-size:12px;
     text-decoration:underline;
